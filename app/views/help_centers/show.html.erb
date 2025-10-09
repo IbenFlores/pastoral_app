@@ -1,0 +1,26 @@
+<div class="card">
+  <div class="card-body">
+    <h5 class="card-title"><%= @help_center.name %></h5>
+    <p class="card-text"><strong>Address:</strong> <%= @help_center.address %></p>
+    <p class="card-text"><strong>Phone:</strong> <%= @help_center.phone %></p>
+    <p class="card-text"><strong>Religious association:</strong> <%= @help_center.religious_association %></p>
+    <p class="card-text"><strong>Opening hours:</strong> <%= @help_center.opening_hours %></p>
+    <p class="card-text"><strong>Help types:</strong> <%= @help_center.help_types %></p>
+    <p class="card-text"><strong>Contact name:</strong> <%= @help_center.contact_name %></p>
+    <p class="card-text"><strong>Description:</strong> <%= @help_center.description %></p>
+    <p class="card-text"><strong>Latitude:</strong> <%= @help_center.latitude %></p>
+    <p class="card-text"><strong>Longitude:</strong> <%= @help_center.longitude %></p>
+  </div>
+</div>
+
+<%= link_to "Edit", edit_help_center_path(@help_center), class: "btn btn-secondary" %> |
+<%= link_to "Back", help_centers_path, class: "btn btn-primary" %>
+
+<div data-controller="map"
+     data-map-markers-value="<%= @markers.to_json %>"
+     data-map-api-key-value="<%= ENV['MAPBOX_API_KEY'] %>"
+     style="width: 100%; height: 600px;">
+</div>
+
+<!-- Mapa individual -->
+<div id="map" style="height: 400px;"></div>

@@ -1,0 +1,48 @@
+<h1>Help Centers</h1>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Address</th>
+      <th>Phone</th>
+      <th>Religious association</th>
+      <th>Opening hours</th>
+      <th>Help types</th>
+      <th>Contact name</th>
+      <th>Description</th>
+      <th colspan="3"></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @help_centers.each do |help_center| %>
+      <tr>
+        <td><%= help_center.name %></td>
+        <td><%= help_center.address %></td>
+        <td><%= help_center.phone %></td>
+        <td><%= help_center.religious_association %></td>
+        <td><%= help_center.opening_hours %></td>
+        <td><%= help_center.help_types %></td>
+        <td><%= help_center.contact_name %></td>
+        <td><%= help_center.description %></td>
+        <td><%= link_to "Show", help_center, class: "btn btn-primary" %></td>
+        <td><%= link_to "Edit", edit_help_center_path(help_center), class: "btn btn-secondary" %></td>
+        <td><%= button_to "Destroy", help_center, method: :delete, class: "btn btn-danger" %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<br>
+
+<div data-controller="map"
+     data-map-markers-value="<%= @markers.to_json %>"
+     data-map-api-key-value="<%= ENV['MAPBOX_API_KEY'] %>"
+     style="width: 100%; height: 600px;">
+</div>
+
+<%= link_to "New help center", new_help_center_path, class: "btn btn-success" %>
+
+<!-- Placeholder para Mapbox: Integraremos en Paso 7 -->
+<div id="map" style="height: 400px;"></div>
